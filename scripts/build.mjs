@@ -513,7 +513,13 @@ function renderCorporateShell(page) {
         </div>
 
         <p class="small text-body-secondary mb-0">
-          &copy; 2026 Michael P. Ragsdale / RaggieSoft Media. Source code licensed under the
+          &copy; <span data-rs-copyright-start="2026">${(() => {
+            const nyYr = Number.parseInt(
+              new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date()),
+              10
+            );
+            return Number.isFinite(nyYr) && nyYr > 2026 ? `2026&ndash;${nyYr}` : '2026';
+          })()}</span> Michael P. Ragsdale / RaggieSoft Media. Source code licensed under the
           <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
           Creative content licensed under
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
